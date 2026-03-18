@@ -1,0 +1,20 @@
+Part 1: Describe how you would build a logistic regression model to predict the probability of a bid winning (win) based on the other columns. What features would you select and why?
+
+Logistic regression can be used to predict the probability of bid winning on the auction data.
+The input features can be selected as follows:
+bidder: name of bidder
+requests_count: no of requests by the bidder
+prebid_win_count: no of prebid wins
+
+These features are selected as the bid winning rate is dependent on requests_count and prebid_win_count columns.
+
+Output: The winrate calculated by the formula, 'win_rate: Total wins/total bids' can be converted to a binary column indicating whether bid has won or not (True/False) by thresholding the win rate as per business logic.
+ 
+Part 2: Based on the following results from a logistic regression model  trained on the dataset, interpret the coefficients:
+bid_amount: Coefficient = 0.8
+time_to_bid: Coefficient = -0.4
+ad_unit_A: Coefficient = 0.3 (reference category: ad_unit_B)
+
+Here, the output is represented by three variables: bid_amount, time_to_bid and ad_unit_A.
+This result implies that probability of bid winning is majorly influenced by bid amount (0.8) and negatively influenced by time_to_bid (-0.4) and depends on ad_unit_A to some extent(0.3).
+The final result is a linear combination of these three variables.
